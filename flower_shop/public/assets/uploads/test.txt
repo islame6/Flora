@@ -1,0 +1,2 @@
+# Test image placeholder - ce fichier peut être supprimé après test
+# Créé pour vérifier que l'affichage des images fonctionne

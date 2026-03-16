@@ -1,0 +1,23 @@
+# Assurer l'accès aux images uploadées
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Empêcher l'exécution de scripts PHP dans le dossier uploads
+    <Files "*.php">
+        deny from all
+    </Files>
+    
+    # Autoriser les types d'images
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+        Allow from all
+    </FilesMatch>
+</IfModule>
+
+# Options de sécurité
+Options -Indexes
+<IfModule mod_headers.c>
+    # Cache control pour les images
+    <FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+        Header set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+</IfModule>
